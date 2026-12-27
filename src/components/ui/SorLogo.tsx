@@ -3,11 +3,11 @@ type SorLogoProps = {
   className?: string;
 };
 
-const serifFamily = "var(--font-serif), Georgia, ui-serif, serif";
+const displayFamily = "var(--font-manrope), var(--font-inter), sans-serif";
 
-function SorCoreMark({
+function SorMark({
   className,
-  ariaLabel = "SOR Core",
+  ariaLabel = "SOR ONE",
 }: {
   className?: string;
   ariaLabel?: string;
@@ -17,32 +17,54 @@ function SorCoreMark({
       className={className}
       width="32"
       height="32"
-      viewBox="0 0 64 64"
+      viewBox="0 0 128 128"
       fill="none"
       role="img"
       aria-label={ariaLabel}
     >
-      <circle
-        cx="32"
-        cy="32"
-        r="21"
-        fill="#0D1418"
-        stroke="#0EA5A4"
-        strokeWidth="2.1"
+      <rect
+        x="2"
+        y="2"
+        width="124"
+        height="124"
+        rx="28"
+        fill="#0A0E12"
+        stroke="#C9A86A"
+        strokeWidth="3"
+        strokeOpacity="0.55"
       />
-      <circle
-        cx="32"
-        cy="32"
-        r="13.5"
-        fill="none"
-        stroke="#D6B56D"
-        strokeOpacity="0.34"
-        strokeWidth="1.45"
+      <text
+        x="24"
+        y="78"
+        fontFamily="'Manrope','Inter',system-ui,sans-serif"
+        fontSize="48"
+        fontWeight="800"
+        letterSpacing="-2"
+        fill="#F2F0EB"
+      >
+        S
+      </text>
+      <rect
+        x="61"
+        y="42"
+        width="3"
+        height="36"
+        rx="1.5"
+        fill="#C9A86A"
+        opacity="0.65"
       />
-      <circle cx="32" cy="32" r="4.4" fill="#162229" />
-      <circle cx="32" cy="32" r="1.9" fill="#0EA5A4" fillOpacity="0.78" />
-      <circle cx="46.8" cy="17.2" r="4.6" fill="#D6B56D" />
-      <circle cx="22.1" cy="41.8" r="2.1" fill="#0EA5A4" fillOpacity="0.48" />
+      <text
+        x="73"
+        y="78"
+        fontFamily="'Manrope','Inter',system-ui,sans-serif"
+        fontSize="48"
+        fontWeight="800"
+        letterSpacing="-1.5"
+        fill="#C9A86A"
+      >
+        1
+      </text>
+      <rect x="24" y="94" width="80" height="5" rx="2.5" fill="#C9A86A" />
     </svg>
   );
 }
@@ -53,9 +75,9 @@ export function SorLogo({
 }: SorLogoProps) {
   if (variant === "mark" || variant === "core") {
     return (
-      <SorCoreMark
+      <SorMark
         className={className}
-        ariaLabel={variant === "mark" ? "SOR Mark" : "SOR Core"}
+        ariaLabel={variant === "mark" ? "SOR ONE Mark" : "SOR ONE"}
       />
     );
   }
@@ -69,99 +91,63 @@ export function SorLogo({
         viewBox="0 0 96 96"
         fill="none"
         role="img"
-        aria-label="SOR carregando"
+        aria-label="SOR ONE carregando"
       >
         <g
-          className="motion-safe:animate-[spin_6s_linear_infinite]"
+          className="motion-safe:animate-[spin_4s_linear_infinite]"
           style={{ transformOrigin: "48px 48px" }}
         >
-          <circle cx="48" cy="48" r="28" fill="#081214" />
+          <circle cx="48" cy="48" r="28" fill="#0A0E12" />
           <path
             d="M48 20 A28 28 0 0 1 76 48"
             fill="none"
-            stroke="#0EA5A4"
-            strokeWidth="4.2"
+            stroke="#C9A86A"
+            strokeWidth="3.5"
             strokeLinecap="round"
           />
           <path
-            d="M76 48 A28 28 0 0 1 48 76"
+            d="M76 48 A28 28 0 0 1 20 48"
             fill="none"
-            stroke="#0EA5A4"
-            strokeWidth="4.2"
+            stroke="#C9A86A"
+            strokeWidth="2"
             strokeLinecap="round"
+            opacity="0.22"
           />
-          <path
-            d="M48 76 A28 28 0 0 1 20 48"
-            fill="none"
-            stroke="#0EA5A4"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            opacity="0.26"
-          />
-          <path
-            d="M20 48 A28 28 0 0 1 48 20"
-            fill="none"
-            stroke="#0EA5A4"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            opacity="0.26"
-          />
-          <circle cx="68.6" cy="27.4" r="5.2" fill="#D6B56D" />
+          <circle cx="48" cy="20" r="3.5" fill="#F2F0EB" />
         </g>
-        <circle cx="48" cy="48" r="4" fill="#0EA5A4" />
+        <rect x="46.5" y="38" width="3" height="20" rx="1.5" fill="#C9A86A" />
       </svg>
     );
   }
 
   return (
-    <div className={className} aria-label="SOR ONE">
-      <div className="flex items-center leading-none">
-        <span
-          style={{ fontFamily: serifFamily }}
-          className="text-[26px] font-bold tracking-[-0.04em] text-slate-50"
-        >
-          S
+    <div
+      className={className ? `inline-flex flex-col ${className}` : "inline-flex flex-col"}
+      aria-label="SOR ONE — Soluções Digitais"
+    >
+      <div
+        style={{ fontFamily: displayFamily }}
+        className="flex items-center gap-2 leading-none"
+      >
+        <span className="text-[22px] font-extrabold tracking-[-0.04em] text-[#F2F0EB]">
+          SOR
         </span>
-        <svg
-          width="27"
-          height="31"
-          viewBox="0 0 64 64"
-          fill="none"
-          className="-mx-[1px]"
+        <span
           aria-hidden="true"
-        >
-          <circle
-            cx="32"
-            cy="32"
-            r="21"
-            fill="#0D1418"
-            stroke="#0EA5A4"
-            strokeWidth="2.1"
-          />
-          <circle
-            cx="32"
-            cy="32"
-            r="13.5"
-            fill="none"
-            stroke="#D6B56D"
-            strokeOpacity="0.34"
-            strokeWidth="1.45"
-          />
-          <circle cx="32" cy="32" r="1.9" fill="#0EA5A4" fillOpacity="0.78" />
-          <circle cx="46.8" cy="17.2" r="4.6" fill="#D6B56D" />
-        </svg>
-        <span
-          style={{ fontFamily: serifFamily }}
-          className="text-[26px] font-bold tracking-[-0.04em] text-slate-50"
-        >
-          R
-        </span>
-        <span className="ml-2 font-mono text-[12px] font-bold tracking-[0.22em] text-slate-50">
+          className="h-[17px] w-[1.5px] shrink-0 rounded-full bg-[#C9A86A]/60"
+        />
+        <span className="text-[22px] font-extrabold tracking-[-0.02em] text-[#C9A86A]">
           ONE
         </span>
       </div>
-      <div className="mt-1 font-mono text-[8px] uppercase tracking-[0.3em] text-[#C9A84C]">
-        Sistemas &amp; operação
+      <div className="mt-1.5 flex items-center gap-2">
+        <span
+          aria-hidden="true"
+          className="h-[2px] w-6 shrink-0 rounded-full bg-[#C9A86A]"
+        />
+        <span className="whitespace-nowrap text-[8px] font-semibold uppercase tracking-[0.24em] text-[#8C97A4]">
+          Soluções Digitais
+        </span>
       </div>
     </div>
   );
