@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ManualLeadModal } from "@/components/admin/manual-lead-modal";
+import { CommercialDraft } from "@/components/admin/commercial-draft";
 import { StatusBadge } from "@/components/admin/status-badge";
 import {
   LEAD_STATUSES,
@@ -18,6 +19,7 @@ import {
   type LeadTemperature,
 } from "@/lib/lead-diagnostic";
 import { MATURITY_LABELS, type MaturityLevel } from "@/lib/diagnostic/types";
+import { buildCommercialDraft } from "@/lib/commercial-draft";
 
 type LeadsExplorerProps = {
   leads: Lead[];
@@ -104,6 +106,7 @@ export function LeadsExplorer({
   const [searchQuery, setSearchQuery] = useState("");
   const [periodFilter, setPeriodFilter] = useState<PeriodFilter>("all");
   const [solutionFilter, setSolutionFilter] = useState("all");
+  const [reviewCutoff, setReviewCutoff] = useState<number | null>(null);
 
   const solutionOptions = useMemo(() => {
     const set = new Set<string>();
@@ -129,6 +132,22 @@ export function LeadsExplorer({
     if (solutionFilter !== "all") {
       result = result.filter((l) => l.solucao_recomendada === solutionFilter);
     }
+    if (reviewCutoff !== null) {
+      const byLead = new Map<string, LeadHistory[]>();
+      for (const item of histories) {
+        const id = String(item.lead_id);
+        const entries = byLead.get(id) ?? [];
+        entries.push(item);
+        byLead.set(id, entries);
+      }
+      result = result.filter((lead) => {
+        const id = String(lead.id);
+        const status = statusOverrides[id] ?? getKnownStatus(lead.status);
+        if (status !== "proposta_enviada" && status !== "sem_retorno") return false;
+        const draft = buildCommercialDraft(lead, status, byLead.get(id) ?? []);
+        return draft?.dueAt !== undefined && draft.dueAt <= reviewCutoff;
+      });
+    }
     const q = searchQuery.trim().toLowerCase();
     if (q) {
       result = result.filter(
@@ -140,7 +159,7 @@ export function LeadsExplorer({
       );
     }
     return result;
-  }, [crmLeads, searchQuery, periodFilter, solutionFilter]);
+  }, [crmLeads, searchQuery, periodFilter, solutionFilter, reviewCutoff, histories, statusOverrides]);
 
   const selectedStatus = selectedLead
     ? (statusOverrides[String(selectedLead.id)] ?? getKnownStatus(selectedLead.status))
@@ -154,6 +173,9 @@ export function LeadsExplorer({
   const selectedHistory = selectedLead
     ? histories.filter((item) => String(item.lead_id) === String(selectedLead.id))
     : [];
+  const commercialDraft = selectedLead && selectedStatus
+    ? buildCommercialDraft(selectedLead, selectedStatus, selectedHistory)
+    : null;
 
   const currentLeadId = selectedLead ? String(selectedLead.id) : null;
   if (prevLeadIdRef.current !== currentLeadId) {
@@ -360,12 +382,13 @@ export function LeadsExplorer({
   }
 
   const hasActiveFilters =
-    searchQuery || periodFilter !== "all" || solutionFilter !== "all";
+    searchQuery || periodFilter !== "all" || solutionFilter !== "all" || reviewCutoff !== null;
 
   function clearFilters() {
     setSearchQuery("");
     setPeriodFilter("all");
     setSolutionFilter("all");
+    setReviewCutoff(null);
   }
 
   return (
@@ -400,7 +423,7 @@ export function LeadsExplorer({
               className="w-full rounded-xl border border-[var(--sor-border-main)] bg-[var(--sor-bg-soft)] py-2.5 pl-8 pr-4 text-sm text-foreground outline-none placeholder:text-soft focus:border-[rgba(201,168,106,0.4)]"
             />
           </div>
-          <div className="mt-3 flex items-center gap-2">
+          <div className="mt-3 flex flex-wrap items-center gap-2">
             {(["all", "7d", "30d"] as const).map((v) => (
               <button
                 key={v}
@@ -414,6 +437,14 @@ export function LeadsExplorer({
                 {v === "all" ? "Todos" : v === "7d" ? "7 dias" : "30 dias"}
               </button>
             ))}
+            <button
+              type="button"
+              aria-pressed={reviewCutoff !== null}
+              onClick={() => setReviewCutoff(reviewCutoff === null ? Date.now() : null)}
+              className="rounded-full border border-[var(--sor-border-main)] px-3 py-1.5 text-xs font-bold text-soft hover:text-foreground aria-pressed:border-accent/40 aria-pressed:bg-accent-light aria-pressed:text-accent"
+            >
+              Retornos para revisar
+            </button>
             {hasActiveFilters ? (
               <button
                 onClick={clearFilters}
@@ -677,6 +708,18 @@ export function LeadsExplorer({
               </div>
 
               <aside className="grid min-w-0 content-start gap-4">
+                {commercialDraft?.text ? (
+                  <CommercialDraft
+                    key={String(selectedLead.id) + "-" + selectedStatus}
+                    title={commercialDraft.title}
+                    text={commercialDraft.text}
+                    dueAt={commercialDraft.dueAt}
+                  />
+                ) : commercialDraft?.note ? (
+                  <p className="rounded-xl border border-[var(--sor-border-main)] p-4 text-sm text-muted">
+                    {commercialDraft.note}
+                  </p>
+                ) : null}
                 {/* Next action */}
                 <div className="rounded-2xl border border-[rgba(201,168,106,0.2)] bg-[rgba(201,168,106,0.04)] p-5">
                   <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--sor-champagne)]">Próxima ação sugerida</p>

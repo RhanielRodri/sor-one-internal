@@ -20,7 +20,7 @@ export async function getLeads(status?: string) {
   let query = supabase
     .from("leads")
     .select(
-      "id,nome,empresa,whatsapp,email,segmento,problema,urgencia,orcamento,origem,status,observacoes,criado_em,atualizado_em,cidade_uf,objetivo_principal,tipo_negocio,canais_atuais,gargalo,volume_contatos,resultado_desejado,solucao_recomendada,modulos_recomendados,maturidade",
+      "id,nome,empresa,whatsapp,email,segmento,problema,urgencia,orcamento,origem,status,observacoes,criado_em,atualizado_em,cidade_uf,objetivo_principal,tipo_negocio,canais_atuais,gargalo,volume_contatos,resultado_desejado,solucao_recomendada,modulos_recomendados,maturidade,consentimento_em",
     )
     .order("criado_em", { ascending: false });
 

@@ -38,6 +38,7 @@ export type Lead = {
   solucao_recomendada: string | null;
   modulos_recomendados: string[] | null;
   maturidade: string | null;
+  consentimento_em?: string | null;
 };
 
 export type LeadHistory = {
