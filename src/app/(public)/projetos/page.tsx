@@ -7,20 +7,21 @@ import { NovatechComposition } from "@/components/public/sor-home/implementation
 import { siteUrl } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Implantações demonstrativas — Sistemas da SOR ONE em funcionamento",
+  title: "Implantações demonstrativas — 5 sistemas da SOR ONE em funcionamento",
   description:
-    "Três negócios fictícios usando implantações reais da SOR ONE: atendimento e triagem para assistência técnica, landing e agendamento para barbearia e para clínica de estética.",
+    "Cinco negócios fictícios usando implantações reais da SOR ONE: catálogo técnico B2B com painel admin, site de alta conversão com pré-agendamento, atendimento com IA e sistemas de agendamento online.",
   keywords: [
     "implantação de sistemas",
+    "catálogo B2B",
     "sistema de agendamento",
-    "atendimento com automação",
-    "demonstração de sistema",
+    "landing page para negócios locais",
+    "atendimento com IA",
     "SOR ONE",
   ],
   openGraph: {
     title: "Implantações demonstrativas | SOR ONE",
     description:
-      "Negócios fictícios usando implantações reais da SOR ONE, configuradas para a operação de cada segmento.",
+      "Cinco ambientes demonstrativos públicos da SOR ONE para testar ao vivo antes de fechar proposta.",
     url: `${siteUrl}/projetos`,
     siteName: "SOR ONE",
     locale: "pt_BR",
@@ -37,37 +38,119 @@ type Implementation = {
   journey: { stage: string; detail: string }[];
   modules: string[];
   visual: React.ReactNode;
-  externalCta?: { label: string; href: string };
+  externalCta: { label: string; href: string };
+  secondaryExternalCta?: { label: string; href: string };
 };
 
 const implementations: Implementation[] = [
   {
+    id: "novera",
+    category: "Catálogo técnico B2B, cotação e painel comercial",
+    name: "Novera Suprimentos Industriais",
+    context:
+      "A Novera representa distribuidoras e fornecedores B2B que vendem por cotação — sem preço público exposto — e perdem horas respondendo listas soltas de itens por mensagem sem SKU, embalagem ou CNPJ.",
+    problem:
+      "A implantação centraliza 24 itens industriais com fotos padronizadas, busca por SKU/categoria/marca e lista de cotação persistida. O pedido entra estruturado no painel /admin (com gestão de status e CRUD completo de produtos) e gera a prévia pronta para atendimento comercial.",
+    journey: [
+      { stage: "Busca técnica", detail: "Comprador filtra por categoria, marca ou SKU e confere embalagem e lote mínimo." },
+      { stage: "Lista de cotação", detail: "Seleciona múltiplos itens e quantidades — a lista fica salva no navegador." },
+      { stage: "Solicitação B2B", detail: "Registra dados comerciais, CNPJ, modalidade de entrega e urgência." },
+      { stage: "Painel comercial", detail: "Equipe acessa /admin protegido por sessão revogável para acompanhar status e gerenciar produtos." },
+    ],
+    modules: [
+      "Catálogo técnico B2B",
+      "Busca e filtros por SKU",
+      "Drawer de cotação",
+      "Painel /admin + CRUD",
+      "API REST + PostgreSQL",
+      "Sessão revogável e headers HTTP",
+    ],
+    visual: (
+      <BrowserFrame label="Novera Suprimentos — catalogpro-b2b.vercel.app">
+        <Image
+          src="/screenshots/novera-b2b.png"
+          alt="Catálogo técnico B2B da Novera Suprimentos Industriais com 24 itens e filtros rápidos"
+          width={1440}
+          height={900}
+          sizes="(min-width: 1024px) 600px, 100vw"
+          className="h-auto w-full"
+        />
+      </BrowserFrame>
+    ),
+    externalCta: {
+      label: "Testar demonstração ao vivo",
+      href: "https://catalogpro-b2b.vercel.app",
+    },
+    secondaryExternalCta: {
+      label: "Acessar painel /admin (demo)",
+      href: "https://catalogpro-b2b.vercel.app/admin",
+    },
+  },
+  {
+    id: "barber-prime",
+    category: "Site enxuto de alta conversão e pré-agendamento",
+    name: "Barber Prime",
+    context:
+      "A Barber Prime representa negócios locais de serviço que precisam sair de links soltos ou páginas genéricas e transformar visitas do Google e Instagram em pedidos organizados sem depender de mensalidade alta.",
+    problem:
+      "A implantação entrega uma página rápida mobile-first com 8 serviços filtráveis, planos de clube mensal, equipe de barbeiros, galeria com Lightbox, FAQ e pré-agendamento interativo que já soma valor e duração antes de confirmar.",
+    journey: [
+      { stage: "Presença forte", detail: "Visual editorial, provas rápidas e cardápio claro de serviços e preços." },
+      { stage: "Seleção guiada", detail: "Cliente marca serviços ou plano mensal e escolhe profissional preferido." },
+      { stage: "Dia e horário", detail: "Escolhe entre próximos dias úteis e horários com resumo calculado na hora." },
+      { stage: "Resumo pronto", detail: "Gera protocolo e mensagem estruturada pronta para confirmação." },
+    ],
+    modules: [
+      "Landing mobile-first",
+      "Cardápio com 8 serviços",
+      "Clube mensal",
+      "Equipe + galeria Lightbox",
+      "Pré-agendamento 4 passos",
+      "FAQ e SEO local",
+    ],
+    visual: (
+      <BrowserFrame label="Barber Prime — landing-barber-prime.vercel.app">
+        <Image
+          src="/screenshots/barber-prime.png"
+          alt="Landing page da Barber Prime com cardápio interativo e pré-agendamento"
+          width={1440}
+          height={900}
+          sizes="(min-width: 1024px) 600px, 100vw"
+          className="h-auto w-full"
+        />
+      </BrowserFrame>
+    ),
+    externalCta: {
+      label: "Testar demonstração ao vivo",
+      href: "https://landing-barber-prime.vercel.app",
+    },
+  },
+  {
     id: "novatech",
-    category: "Atendimento, triagem e operação para assistência técnica",
+    category: "Atendimento inteligente com IA e triagem técnica",
     name: "NovaTech Assistência",
     context:
-      "A NovaTech é uma assistência técnica fictícia que recebe dezenas de solicitações por dia, quase todas começando por uma mensagem no WhatsApp. Sem estrutura, cada conversa vira um atendimento manual do zero.",
+      "A NovaTech é uma assistência técnica fictícia que recebe dezenas de solicitações por dia. Sem triagem, cada atendimento começa do zero com perguntas repetidas sobre modelo, defeito e urgência.",
     problem:
-      "A implantação organiza a entrada: o cliente descreve o problema, a triagem captura o contexto com perguntas rápidas, a solicitação é registrada com identificação e a equipe recebe uma próxima ação clara — com o acompanhamento visível para a operação.",
+      "A implantação organiza a entrada pelo chat web: a IA coleta o contexto com perguntas rápidas sem inventar preço, o backend aplica regras determinísticas para registrar a solicitação e a equipe humana assume casos ambíguos e o orçamento definitivo.",
     journey: [
-      { stage: "Entrada", detail: "O cliente descreve o problema do aparelho na landing ou no WhatsApp." },
-      { stage: "Triagem", detail: "Perguntas guiadas capturam tipo de aparelho, sintoma e urgência." },
-      { stage: "Registro", detail: "A solicitação vira um registro estruturado, com identificação e histórico." },
-      { stage: "Encaminhamento", detail: "A equipe técnica recebe a solicitação com a próxima ação definida." },
-      { stage: "Acompanhamento", detail: "O andamento fica organizado do recebimento à entrega." },
+      { stage: "Entrada", detail: "O cliente descreve o problema do aparelho no chat web da landing." },
+      { stage: "Triagem com IA", detail: "Perguntas guiadas capturam tipo de aparelho, sintoma e urgência." },
+      { stage: "Registro", detail: "A solicitação vira um registro estruturado com protocolo e regras determinísticas." },
+      { stage: "Controle humano", detail: "Casos ambíguos e orçamento final são encaminhados para a equipe técnica." },
+      { stage: "Acompanhamento", detail: "O andamento fica organizado do recebimento até a entrega." },
     ],
     modules: [
       "Landing",
-      "Atendimento",
-      "Triagem",
+      "Chat web com IA",
+      "Triagem estruturada",
+      "Regras determinísticas",
       "Registro de solicitação",
-      "Encaminhamento",
-      "Acompanhamento",
-      "Automação e WhatsApp",
+      "Controle humano",
     ],
     visual: <NovatechComposition />,
     externalCta: {
-      label: "Explorar ambiente",
+      label: "Testar demonstração ao vivo",
       href: "https://demo-assistencia-tecnica.sor-os-demos.workers.dev",
     },
   },
@@ -78,7 +161,7 @@ const implementations: Implementation[] = [
     context:
       "A Studio Cut é uma barbearia fictícia de Vila Velha que dependia de agenda no caderno e horários combinados por mensagem — com furos, esquecimentos e tempo perdido confirmando cliente por cliente.",
     problem:
-      "A implantação dá à barbearia uma landing própria, com identidade forte, onde o cliente escolhe serviço, profissional e horário sozinho. A administração passa a enxergar a agenda e os clientes em um painel.",
+      "A implantação dá à barbearia uma landing própria onde o cliente escolhe serviço, profissional e horário sozinho, e a administração acompanha a agenda e os clientes em um painel dedicado.",
     journey: [
       { stage: "Presença", detail: "Landing própria apresenta a barbearia, os serviços e os profissionais." },
       { stage: "Escolha", detail: "O cliente seleciona serviço, profissional e horário disponível." },
@@ -89,7 +172,7 @@ const implementations: Implementation[] = [
       "Landing própria",
       "Serviços",
       "Profissionais",
-      "Agendamento",
+      "Agendamento online",
       "Gestão administrativa",
     ],
     visual: (
@@ -105,7 +188,7 @@ const implementations: Implementation[] = [
       </BrowserFrame>
     ),
     externalCta: {
-      label: "Testar versão para barbearias",
+      label: "Testar demonstração ao vivo",
       href: "https://studio-cut-public.sor-os-demos.workers.dev",
     },
   },
@@ -114,7 +197,7 @@ const implementations: Implementation[] = [
     category: "Landing e sistema de agendamento para estética",
     name: "Lumière Estética",
     context:
-      "A Lumière é uma clínica de estética fictícia com um posicionamento delicado e premium. A marcação de tratamentos por telefone não acompanhava a experiência que a clínica queria transmitir.",
+      "A Lumière é uma clínica de estética fictícia com posicionamento delicado e premium. A marcação de tratamentos por telefone não acompanhava a experiência que a clínica queria transmitir.",
     problem:
       "A implantação traduz a identidade da clínica em uma landing própria e organiza a agenda: tratamentos e profissionais apresentados com cuidado, agendamento online e gestão administrativa em um só lugar.",
     journey: [
@@ -127,7 +210,7 @@ const implementations: Implementation[] = [
       "Landing própria",
       "Tratamentos",
       "Profissionais",
-      "Agendamento",
+      "Agendamento online",
       "Gestão administrativa",
     ],
     visual: (
@@ -143,7 +226,7 @@ const implementations: Implementation[] = [
       </BrowserFrame>
     ),
     externalCta: {
-      label: "Testar versão para estética",
+      label: "Testar demonstração ao vivo",
       href: "https://lumiere-public.sor-os-demos.workers.dev",
     },
   },
@@ -165,15 +248,14 @@ export default function ProjectsPage() {
         <Container className="relative max-w-[80rem]">
           <div className="mx-auto max-w-3xl text-center">
             <p className="reveal m-0 inline-flex items-center rounded-full border border-[var(--champagne-border)] bg-[var(--champagne-dim)] px-3.5 py-1.5 text-xs font-bold text-[var(--sor-champagne)]">
-              Implantações demonstrativas
+              5 implantações demonstrativas ao vivo
             </p>
             <h1 className="reveal mt-6 text-4xl font-extrabold tracking-[-0.04em] text-[var(--text)] sm:text-5xl">
-              Como uma implantação da SOR ONE funciona num negócio real.
+              Teste na prática o que a SOR ONE implanta.
             </h1>
             <p className="reveal mx-auto mt-5 max-w-2xl text-lg leading-8 text-[var(--sor-text-muted)]">
-              Três negócios fictícios, cada um com uma implantação real
-              configurada para a sua operação — da entrada do cliente ao
-              acompanhamento.
+              Cinco negócios fictícios em ambientes públicos reais — de site
+              enxuto e catálogo B2B a agendamento online e atendimento com IA.
             </p>
           </div>
         </Container>
@@ -257,18 +339,26 @@ export default function ProjectsPage() {
                   ))}
                 </ul>
 
-                {item.externalCta ? (
-                  <div className="reveal mt-8">
+                <div className="reveal mt-8 flex flex-wrap gap-3">
+                  <a
+                    href={item.externalCta.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[var(--champagne)] px-6 py-3 text-sm font-bold text-[#060709] transition hover:bg-[var(--sor-champagne-hover)]"
+                  >
+                    {item.externalCta.label} →
+                  </a>
+                  {item.secondaryExternalCta ? (
                     <a
-                      href={item.externalCta.href}
+                      href={item.secondaryExternalCta.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[var(--champagne)] px-6 py-3 text-sm font-bold text-[#060709] transition hover:bg-[var(--sor-champagne-hover)]"
+                      className="inline-flex min-h-12 items-center justify-center rounded-xl border border-[var(--border-soft)] px-5 py-3 text-sm font-semibold text-[var(--text)] transition hover:border-[rgba(201,168,106,0.4)]"
                     >
-                      {item.externalCta.label} →
+                      {item.secondaryExternalCta.label}
                     </a>
-                  </div>
-                ) : null}
+                  ) : null}
+                </div>
               </div>
             </article>
           </Container>
@@ -282,7 +372,7 @@ export default function ProjectsPage() {
               Quer uma operação assim no seu negócio?
             </h2>
             <p className="mx-auto mt-4 max-w-2xl leading-7 text-[var(--sor-text-muted)]">
-              O diagnóstico identifica o que precisa ser conectado,
+              O diagnóstico identifica o que precisa ser organizado,
               automatizado ou simplificado primeiro — e qual implantação faz
               sentido para o seu porte.
             </p>
@@ -290,7 +380,7 @@ export default function ProjectsPage() {
               href="/diagnostico"
               className="mt-7 inline-flex min-h-12 items-center justify-center rounded-xl bg-[var(--champagne)] px-7 py-3.5 text-sm font-bold text-[#060709] transition hover:bg-[var(--sor-champagne-hover)]"
             >
-              Solicitar diagnóstico
+              Solicitar diagnóstico gratuito
             </Link>
           </div>
         </Container>

@@ -1,9 +1,10 @@
 import { Hero } from "@/components/public/sor-home/hero";
 import { ProblemContrast } from "@/components/public/sor-home/problem-contrast";
+import { ImplementationShowcase } from "@/components/public/sor-home/implementation-showcase";
 import { SolutionCategories } from "@/components/public/sor-home/solution-categories";
 import { ImplementationLevels } from "@/components/public/sor-home/implementation-levels";
-import { ImplementationShowcase } from "@/components/public/sor-home/implementation-showcase";
 import { Methodology } from "@/components/public/sor-home/methodology";
+import { CommercialFaq } from "@/components/public/sor-home/commercial-faq";
 import { About } from "@/components/public/sor-home/about";
 import { FinalCta } from "@/components/public/sor-home/final-cta";
 
@@ -14,10 +15,11 @@ export default function HomePage() {
     <>
       <Hero />
       <ProblemContrast />
+      <ImplementationShowcase />
       <SolutionCategories />
       <ImplementationLevels />
-      <ImplementationShowcase />
       <Methodology />
+      <CommercialFaq />
       <About />
       <FinalCta />
     </>

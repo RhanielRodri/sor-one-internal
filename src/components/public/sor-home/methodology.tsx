@@ -3,45 +3,27 @@ import { Container } from "@/components/public/container";
 const steps = [
   {
     number: "01",
-    title: "Diagnóstico",
-    text: "Processos, gargalos e objetivos mapeados a partir da realidade do negócio.",
-    deliverable: "Mapa inicial da operação",
+    title: "Diagnóstico da operação",
+    text: "Mapeamos como os clientes chegam hoje, onde ocorrem gargalos e qual entrega resolve o maior problema primeiro.",
+    deliverable: "Recomendação inicial de módulos",
   },
   {
     number: "02",
-    title: "Escopo",
-    text: "Módulos, integrações e responsabilidades definidos — o que entra agora e o que fica para depois.",
-    deliverable: "Proposta e plano de implementação",
+    title: "Proposta com escopo fechado",
+    text: "Formalizamos exatamente o que entra na primeira entrega, o prazo, o investimento e as integrações — sem surpresa no caminho.",
+    deliverable: "Proposta clara e plano de entrega",
   },
   {
     number: "03",
-    title: "Configuração",
-    text: "A solução é preparada com os dados, textos e regras do seu negócio.",
-    deliverable: "Ambiente configurado para a operação",
+    title: "Implantação e homologação",
+    text: "Configuramos o sistema com os dados, serviços e regras do seu negócio e testamos ponta a ponta com você antes de abrir ao público.",
+    deliverable: "Ambiente validado em cenários reais",
   },
   {
     number: "04",
-    title: "Implementação",
-    text: "O sistema entra no ar, integrado aos canais que o negócio já usa.",
-    deliverable: "Sistema publicado e integrado",
-  },
-  {
-    number: "05",
-    title: "Homologação",
-    text: "Fluxos validados com cenários reais antes de abrir para os clientes.",
-    deliverable: "Aceite funcional",
-  },
-  {
-    number: "06",
-    title: "Treinamento",
-    text: "A equipe aprende a operar o sistema no dia a dia, com autonomia.",
-    deliverable: "Equipe treinada e material de uso",
-  },
-  {
-    number: "07",
-    title: "Operação e evolução",
-    text: "Com a base rodando, novas frentes e integrações entram de forma planejada.",
-    deliverable: "Rotina de acompanhamento e evolução",
+    title: "Publicação e acompanhamento",
+    text: "Colocamos no ar com orientação prática de uso para a equipe e caminho aberto para evoluções planejadas conforme o negócio cresce.",
+    deliverable: "Operação rodando no domínio oficial",
   },
 ];
 
@@ -58,12 +40,12 @@ export function Methodology() {
               Como funciona
             </p>
             <h2 className="reveal mt-4 text-3xl font-extrabold tracking-[-0.035em] text-[var(--text)] sm:text-4xl">
-              Uma metodologia de implantação, do diagnóstico à operação.
+              Quatro etapas objetivas, do diagnóstico ao ar.
             </h2>
             <p className="reveal mt-5 max-w-md text-base leading-relaxed text-[var(--sor-text-muted)]">
-              Cada etapa tem um entregável claro. Você sabe onde o projeto
-              está o tempo todo — sem reunião interminável e sem surpresa de
-              escopo.
+              Sem reunião interminável e sem projeto eterno. Cada etapa tem um
+              entregável visível — e nada é considerado pronto sem validação
+              real.
             </p>
           </div>
 

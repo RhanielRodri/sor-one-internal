@@ -1,6 +1,10 @@
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
-import { isAdminRequest } from "@/lib/auth/admin-request";
+import {
+  ADMIN_NO_STORE_HEADERS,
+  isAdminRequest,
+  isSameOriginRequest,
+} from "@/lib/auth/admin-request";
 import {
   LEAD_STATUSES,
   LOSS_REASONS,
@@ -36,8 +40,18 @@ export async function PATCH(
   request: NextRequest,
   context: { params: Promise<{ id: string }> },
 ) {
+  if (!isSameOriginRequest(request)) {
+    return NextResponse.json(
+      { error: "Origem não autorizada." },
+      { status: 403, headers: ADMIN_NO_STORE_HEADERS },
+    );
+  }
+
   if (!(await isAdminRequest(request))) {
-    return NextResponse.json({ error: "Não autorizado." }, { status: 401 });
+    return NextResponse.json(
+      { error: "Não autorizado." },
+      { status: 401, headers: ADMIN_NO_STORE_HEADERS },
+    );
   }
 
   let body: StatusRequest;
@@ -110,10 +124,10 @@ export async function PATCH(
     .single();
 
   if (updateError || !updatedLead) {
-    console.error("[CRM] Falha ao atualizar status", updateError.message);
+    console.error("[CRM] Falha ao atualizar status", updateError?.message ?? "registro não atualizado");
     return NextResponse.json(
       { error: "Não foi possível atualizar o status." },
-      { status: 500 },
+      { status: 500, headers: ADMIN_NO_STORE_HEADERS },
     );
   }
 

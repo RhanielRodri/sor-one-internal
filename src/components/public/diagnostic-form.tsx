@@ -76,6 +76,65 @@ type CompleteResponse = {
   error?: string;
 };
 
+type DemoSuggestion = {
+  name: string;
+  description: string;
+  href: string;
+  ctaLabel: string;
+};
+
+function getRecommendedDemo(
+  recommendation: Recommendation,
+  businessType: string,
+): DemoSuggestion {
+  if (recommendation.solution === "catalogpro") {
+    return {
+      name: "Novera Suprimentos Industriais (Catálogo B2B + /admin)",
+      description:
+        "Teste busca por SKU, lista de cotação persistida e o painel comercial funcionando ao vivo.",
+      href: "https://catalogpro-b2b.vercel.app",
+      ctaLabel: "Testar catálogo Novera →",
+    };
+  }
+  if (recommendation.solution === "agendafacil") {
+    const isAesthetics = businessType.toLowerCase().includes("clínica");
+    return isAesthetics
+      ? {
+          name: "Lumière Estética (Agendamento Online)",
+          description:
+            "Veja uma clínica demonstrativa com tratamentos, profissionais e agendamento online.",
+          href: "https://lumiere-public.sor-os-demos.workers.dev",
+          ctaLabel: "Testar demo Lumière →",
+        }
+      : {
+          name: "Studio Cut (Agendamento Online)",
+          description:
+            "Veja uma barbearia demonstrativa onde o cliente escolhe serviço, profissional e horário sozinho.",
+          href: "https://studio-cut-public.sor-os-demos.workers.dev",
+          ctaLabel: "Testar demo Studio Cut →",
+        };
+  }
+  if (
+    businessType.toLowerCase().includes("prestador") ||
+    recommendation.maturity === "evolucao"
+  ) {
+    return {
+      name: "NovaTech Assistência (Atendimento com IA e Triagem)",
+      description:
+        "Teste o chat web que coleta contexto, organiza a solicitação e encaminha para controle humano.",
+      href: "https://demo-assistencia-tecnica.sor-os-demos.workers.dev",
+      ctaLabel: "Testar demo NovaTech →",
+    };
+  }
+  return {
+    name: "Barber Prime (Site Enxuto + Pré-agendamento)",
+    description:
+      "Veja um site rápido mobile-first com serviços filtráveis, planos e pré-agendamento em 4 passos.",
+    href: "https://landing-barber-prime.vercel.app",
+    ctaLabel: "Testar demo Barber Prime →",
+  };
+}
+
 function isValidEmail(email: string) {
   if (!email) return true;
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -441,6 +500,39 @@ export function DiagnosticForm() {
               {recommendation.evolutionNote}
             </p>
           </div>
+
+          {(() => {
+            const demo = getRecommendedDemo(recommendation, answers.businessType);
+            return (
+              <div className="rounded-2xl border border-[rgba(201,168,106,0.28)] bg-[rgba(201,168,106,0.06)] p-5">
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--sor-champagne)]">
+                  Veja um exemplo parecido funcionando agora
+                </p>
+                <p className="mt-2 text-base font-bold text-foreground">
+                  {demo.name}
+                </p>
+                <p className="mt-1 text-sm leading-6 text-muted">
+                  {demo.description}
+                </p>
+                <div className="mt-4 flex flex-wrap gap-3">
+                  <a
+                    href={demo.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-10 items-center justify-center rounded-xl border border-[var(--champagne-border)] bg-[var(--champagne-dim)] px-4 py-2 text-xs font-bold text-[var(--sor-champagne)] transition hover:bg-[rgba(201,168,106,0.16)]"
+                  >
+                    {demo.ctaLabel}
+                  </a>
+                  <Link
+                    href="/projetos"
+                    className="inline-flex min-h-10 items-center justify-center rounded-xl border border-[var(--sor-border-main)] px-4 py-2 text-xs font-semibold text-muted transition hover:text-foreground"
+                  >
+                    Ver todas as 5 demos
+                  </Link>
+                </div>
+              </div>
+            );
+          })()}
         </div>
 
         <div className="mt-7 flex flex-col gap-3 sm:flex-row">

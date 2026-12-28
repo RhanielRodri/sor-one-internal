@@ -3,11 +3,11 @@ import { Container } from "@/components/public/container";
 import { OperationalFlow } from "./operational-flow";
 
 const trustSignals = [
-  "Diagnóstico antes da implementação",
-  "Escopo formalizado em proposta",
-  "Integrações conforme a operação",
-  "Treinamento e evolução",
-  "Dados e acessos tratados com clareza",
+  "5 demonstrações públicas funcionando agora",
+  "Diagnóstico antes de qualquer proposta",
+  "Escopo e prazo fechados antes de começar",
+  "Sem ferramenta complicada que ninguém usa",
+  "Controle humano e entrega homologada",
 ];
 
 export function Hero() {
@@ -36,35 +36,36 @@ export function Hero() {
       />
 
       <Container className="relative max-w-[80rem] pb-16 pt-14 sm:pb-20 sm:pt-20 lg:pt-24">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14">
           <div data-reveal-group>
             <p className="reveal m-0 inline-flex items-center gap-2 rounded-full border border-[var(--champagne-border)] bg-[var(--champagne-dim)] px-3.5 py-1.5 text-xs font-semibold text-[var(--sor-text-muted)]">
-              SOR ONE · Implantação de sistemas e operações digitais
+              SOR ONE · Vila Velha/ES · Atendimento em todo o Brasil
             </p>
-            <h1 className="reveal mt-6 text-[clamp(2.4rem,5.2vw,4rem)] font-extrabold leading-[1.05] tracking-[-0.04em] text-[var(--text)]">
-              Sistemas que organizam
+            <h1 className="reveal mt-6 text-[clamp(2.25rem,4.9vw,3.85rem)] font-extrabold leading-[1.06] tracking-[-0.04em] text-[var(--text)]">
+              Pare de perder cliente
               <br />
               <span className="text-[var(--sor-champagne)]">
-                atendimento, vendas e operação.
+                no atendimento, na agenda e no orçamento no braço.
               </span>
             </h1>
-            <p className="reveal mt-6 max-w-lg text-[17px] leading-relaxed text-[var(--text-muted-2)]">
-              A SOR ONE diagnostica a operação do seu negócio e implanta sites,
-              sistemas, automações e integrações adaptados à forma como você
-              atende, vende e opera.
+            <p className="reveal mt-6 max-w-xl text-[17px] leading-relaxed text-[var(--text-muted-2)]">
+              A SOR ONE diagnostica a rotina do seu negócio e implanta sites
+              enxutos, catálogos B2B, agendamento online e atendimento com IA —
+              simples de usar, configurados para a sua operação e prontos para
+              testar antes de fechar.
             </p>
             <div className="reveal mt-9 flex flex-wrap gap-3">
               <Link
                 href="/diagnostico"
                 className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[var(--champagne)] px-7 py-3.5 text-sm font-bold text-[#060709] transition hover:bg-[var(--sor-champagne-hover)] hover:shadow-[0_12px_34px_rgba(201,168,106,0.3)]"
               >
-                Solicitar diagnóstico
+                Solicitar diagnóstico gratuito
               </Link>
               <a
                 href="#implantacoes"
                 className="inline-flex min-h-12 items-center justify-center rounded-xl border border-[var(--border-soft)] px-7 py-3.5 text-sm font-semibold text-[var(--text)] transition hover:border-[rgba(201,168,106,0.4)]"
               >
-                Ver implantações →
+                Testar 5 demos ao vivo →
               </a>
             </div>
           </div>

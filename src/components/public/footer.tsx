@@ -4,26 +4,22 @@ import { SorLogo } from "@/components/ui/SorLogo";
 import { SOR_WHATSAPP_URL } from "@/lib/whatsapp";
 
 const navLinks = [
+  { label: "Implantações ao vivo", href: "/#implantacoes" },
   { label: "Soluções", href: "/#solucoes" },
-  { label: "Implantações", href: "/#implantacoes" },
   { label: "Como funciona", href: "/#metodologia" },
+  { label: "Dúvidas frequentes", href: "/#duvidas" },
   { label: "Sobre", href: "/#sobre" },
-  { label: "Implantações demonstrativas", href: "/projetos" },
-  { label: "Solução de agendamento", href: "/solucoes/agendamento" },
+  { label: "Todas as demonstrações", href: "/projetos" },
   { label: "Diagnóstico", href: "/diagnostico" },
 ];
 
 const contactLinks = [
-  { label: "WhatsApp", href: SOR_WHATSAPP_URL, external: true },
+  { label: "Solicitar diagnóstico online", href: "/diagnostico", external: false },
+  { label: "WhatsApp comercial", href: SOR_WHATSAPP_URL, external: true },
   {
     label: "@soroneoficial",
     href: "https://instagram.com/soroneoficial",
     external: true,
-  },
-  {
-    label: "rhanielrodrigs@gmail.com",
-    href: "mailto:rhanielrodrigs@gmail.com",
-    external: false,
   },
 ];
 
@@ -40,8 +36,8 @@ export function Footer() {
               <SorLogo variant="horizontal" />
             </Link>
             <p className="mt-5 max-w-xs text-sm leading-6 text-[var(--sor-text-muted)]">
-              Implantação de sites, sistemas, automações e integrações
-              adaptados à operação de cada negócio.
+              Implantação de sites enxutos, catálogos B2B, agendamento online e
+              atendimento com IA adaptados à operação de pequenos negócios.
             </p>
             <p className="mt-3 text-xs text-[var(--sor-text-soft)]">
               Vila Velha, ES — atendimento em todo o Brasil.
@@ -73,15 +69,23 @@ export function Footer() {
             <ul className="mt-4 grid gap-2.5">
               {contactLinks.map((link) => (
                 <li key={link.href}>
-                  <a
-                    href={link.href}
-                    {...(link.external
-                      ? { target: "_blank", rel: "noopener noreferrer" }
-                      : {})}
-                    className="text-sm text-[var(--sor-text-muted)] transition-colors hover:text-[var(--sor-champagne)]"
-                  >
-                    {link.label}
-                  </a>
+                  {link.external ? (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm text-[var(--sor-text-muted)] transition-colors hover:text-[var(--sor-champagne)]"
+                    >
+                      {link.label}
+                    </a>
+                  ) : (
+                    <Link
+                      href={link.href}
+                      className="text-sm text-[var(--sor-text-muted)] transition-colors hover:text-[var(--sor-champagne)]"
+                    >
+                      {link.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>

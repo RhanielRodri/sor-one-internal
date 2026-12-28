@@ -1,6 +1,10 @@
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
-import { isAdminRequest } from "@/lib/auth/admin-request";
+import {
+  ADMIN_NO_STORE_HEADERS,
+  isAdminRequest,
+  isSameOriginRequest,
+} from "@/lib/auth/admin-request";
 import { DIAGNOSTIC_SERVICES } from "@/lib/diagnostic-config";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 
@@ -30,8 +34,18 @@ function getText(value: unknown) {
 }
 
 export async function POST(request: NextRequest) {
+  if (!isSameOriginRequest(request)) {
+    return NextResponse.json(
+      { error: "Origem não autorizada." },
+      { status: 403, headers: ADMIN_NO_STORE_HEADERS },
+    );
+  }
+
   if (!(await isAdminRequest(request))) {
-    return NextResponse.json({ error: "Não autorizado." }, { status: 401 });
+    return NextResponse.json(
+      { error: "Não autorizado." },
+      { status: 401, headers: ADMIN_NO_STORE_HEADERS },
+    );
   }
 
   let body: ManualLeadRequest;
