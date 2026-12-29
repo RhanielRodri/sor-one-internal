@@ -38,7 +38,7 @@ export function ProblemContrast() {
           data-reveal-group
           className="mt-12 grid items-stretch gap-4 lg:grid-cols-[1fr_auto_1fr] lg:gap-6"
         >
-          <div className="reveal rounded-3xl border border-[var(--border-soft)] bg-[rgba(6,7,9,0.6)] p-7 sm:p-8">
+          <div className="reveal rounded-3xl border border-[var(--border-soft)] bg-[var(--card-deep)] p-7 sm:p-8">
             <p className="m-0 text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--text-soft-2)]">
               Antes
             </p>

@@ -20,7 +20,7 @@ export function Header() {
     <header
       className="sticky top-0 z-50 border-b transition-colors duration-300"
       style={{
-        background: scrolled ? "rgba(6,7,9,0.96)" : "rgba(6,7,9,0.75)",
+        background: scrolled ? "rgba(20,26,36,0.95)" : "rgba(20,26,36,0.8)",
         backdropFilter: "blur(24px)",
         WebkitBackdropFilter: "blur(24px)",
         borderColor: "var(--border-soft)",

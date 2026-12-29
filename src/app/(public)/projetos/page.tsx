@@ -7,9 +7,9 @@ import { NovatechComposition } from "@/components/public/sor-home/implementation
 import { siteUrl } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Implantações demonstrativas — 6 sistemas da SOR ONE em funcionamento",
+  title: "Implantações demonstrativas — 5 sistemas da SOR ONE em funcionamento",
   description:
-    "Seis negócios fictícios usando implantações reais da SOR ONE: catálogo técnico B2B com painel admin, site com pré-agendamento, cardápio digital com QR Code, atendimento com IA e sistemas de agendamento online.",
+    "Cinco negócios fictícios usando implantações reais da SOR ONE: catálogo técnico B2B com painel admin, site de alta conversão com pré-agendamento, atendimento com IA e sistemas de agendamento online.",
   keywords: [
     "implantação de sistemas",
     "catálogo B2B",
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Implantações demonstrativas | SOR ONE",
     description:
-      "Seis ambientes demonstrativos públicos da SOR ONE para testar ao vivo antes de fechar proposta.",
+      "Cinco ambientes demonstrativos públicos da SOR ONE para testar ao vivo antes de fechar proposta.",
     url: `${siteUrl}/projetos`,
     siteName: "SOR ONE",
     locale: "pt_BR",
@@ -123,49 +123,6 @@ const implementations: Implementation[] = [
     externalCta: {
       label: "Testar demonstração ao vivo",
       href: "https://landing-barber-prime.vercel.app",
-    },
-  },
-  {
-    id: "menuzap",
-    category: "Cardápio digital com QR Code e pedido estruturado",
-    name: "MenuZap — Burger House",
-    context:
-      "A Burger House representa hamburguerias, lanchonetes e restaurantes que pagam comissão alta em aplicativos ou perdem tempo decifrando pedidos incompletos pelo WhatsApp.",
-    problem:
-      "A implantação entrega um cardápio rápido com busca instantânea, carrinho persistido, cálculo automático de taxa de entrega, escolha entre entrega, retirada ou mesa, chave Pix copiável, protocolo de pedido estruturado e gerador de QR Code em PNG para mesas e embalagens.",
-    journey: [
-      { stage: "Descoberta", detail: "Cliente escaneia o QR Code da mesa ou abre o link na bio e navega por categorias e busca." },
-      { stage: "Carrinho salvo", detail: "Adiciona itens, ajusta quantidades e não perde o pedido se fechar a aba." },
-      { stage: "Modalidade e pagamento", detail: "Escolhe entrega, retirada ou mesa, informa observações e seleciona Pix, dinheiro ou cartão." },
-      { stage: "Pedido pronto", detail: "O sistema gera o resumo completo com protocolo e total já calculado para o atendimento." },
-    ],
-    modules: [
-      "Cardápio mobile-first",
-      "Busca e filtros rápidos",
-      "Carrinho persistido",
-      "Entrega, retirada ou mesa",
-      "Pix e troco no resumo",
-      "Gerador de QR Code PNG",
-    ],
-    visual: (
-      <BrowserFrame label="MenuZap — menuzap-cardapio-digital.vercel.app">
-        <Image
-          src="/screenshots/menuzap-cardapio.png"
-          alt="Cardápio digital MenuZap da Burger House com filtros rápidos, carrinho e QR Code"
-          width={1440}
-          height={900}
-          sizes="(min-width: 1024px) 600px, 100vw"
-          className="h-auto w-full"
-        />
-      </BrowserFrame>
-    ),
-    externalCta: {
-      label: "Testar demonstração ao vivo",
-      href: "https://menuzap-cardapio-digital.vercel.app",
-    },
-    secondaryExternalCta: {
-      label: "Abrir gerador de QR Code",
-      href: "https://menuzap-cardapio-digital.vercel.app/qrcode.html",
     },
   },
   {
@@ -291,15 +248,14 @@ export default function ProjectsPage() {
         <Container className="relative max-w-[80rem]">
           <div className="mx-auto max-w-3xl text-center">
             <p className="reveal m-0 inline-flex items-center rounded-full border border-[var(--champagne-border)] bg-[var(--champagne-dim)] px-3.5 py-1.5 text-xs font-bold text-[var(--sor-champagne)]">
-              6 implantações demonstrativas ao vivo
+              5 implantações demonstrativas ao vivo
             </p>
             <h1 className="reveal mt-6 text-4xl font-extrabold tracking-[-0.04em] text-[var(--text)] sm:text-5xl">
               Teste na prática o que a SOR ONE implanta.
             </h1>
             <p className="reveal mx-auto mt-5 max-w-2xl text-lg leading-8 text-[var(--sor-text-muted)]">
-              Seis negócios fictícios em ambientes públicos reais — de site
-              enxuto, cardápio digital e catálogo B2B a agendamento online e
-              atendimento com IA.
+              Cinco negócios fictícios em ambientes públicos reais — de site
+              enxuto e catálogo B2B a agendamento online e atendimento com IA.
             </p>
           </div>
         </Container>

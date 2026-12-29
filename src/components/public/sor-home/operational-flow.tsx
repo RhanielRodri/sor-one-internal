@@ -10,7 +10,7 @@ export function OperationalFlow() {
   return (
     <figure className="relative m-0">
       <div className="overflow-hidden rounded-3xl border border-[rgba(201,168,106,0.16)] bg-[linear-gradient(160deg,var(--card-elevated),var(--card-deep))] shadow-[0_40px_100px_rgba(0,0,0,0.55),0_1px_0_rgba(201,168,106,0.12)_inset]">
-        <div className="flex items-center justify-between gap-3 border-b border-[var(--border-soft)] bg-[rgba(6,7,9,0.55)] px-4 py-3 sm:px-5">
+        <div className="flex items-center justify-between gap-3 border-b border-[var(--border-soft)] bg-[rgba(17,23,34,0.65)] px-4 py-3 sm:px-5">
           <p className="m-0 text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--text-muted-2)]">
             Fluxo de atendimento
           </p>
@@ -32,7 +32,7 @@ export function OperationalFlow() {
             <span className="z-10 mt-1 grid h-7 w-7 shrink-0 place-items-center rounded-full border border-[rgba(201,168,106,0.3)] bg-[var(--bg)] text-[11px] text-[var(--sor-champagne)]">
               1
             </span>
-            <div className="min-w-0 flex-1 rounded-2xl border border-[var(--border-soft)] bg-[rgba(6,7,9,0.5)] p-3.5">
+            <div className="min-w-0 flex-1 rounded-2xl border border-[var(--border-soft)] bg-[rgba(17,23,34,0.6)] p-3.5">
               <p className="m-0 text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--text-soft-2)]">
                 Cliente entra em contato
               </p>
@@ -46,7 +46,7 @@ export function OperationalFlow() {
             <span className="z-10 mt-1 grid h-7 w-7 shrink-0 place-items-center rounded-full border border-[rgba(201,168,106,0.3)] bg-[var(--bg)] text-[11px] text-[var(--sor-champagne)]">
               2
             </span>
-            <div className="min-w-0 flex-1 rounded-2xl border border-[var(--border-soft)] bg-[rgba(6,7,9,0.5)] p-3.5">
+            <div className="min-w-0 flex-1 rounded-2xl border border-[var(--border-soft)] bg-[rgba(17,23,34,0.6)] p-3.5">
               <p className="m-0 text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--text-soft-2)]">
                 Atendimento entende o contexto
               </p>
@@ -67,7 +67,7 @@ export function OperationalFlow() {
             <span className="z-10 mt-1 grid h-7 w-7 shrink-0 place-items-center rounded-full border border-[rgba(201,168,106,0.3)] bg-[var(--bg)] text-[11px] text-[var(--sor-champagne)]">
               3
             </span>
-            <div className="min-w-0 flex-1 rounded-2xl border border-[rgba(201,168,106,0.22)] bg-[rgba(6,7,9,0.5)] p-3.5">
+            <div className="min-w-0 flex-1 rounded-2xl border border-[rgba(212,180,117,0.28)] bg-[rgba(17,23,34,0.6)] p-3.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="m-0 text-[13px] font-bold text-[var(--text)]">
                   Solicitação registrada
@@ -93,7 +93,7 @@ export function OperationalFlow() {
             <span className="z-10 mt-1 grid h-7 w-7 shrink-0 place-items-center rounded-full border border-[rgba(201,168,106,0.3)] bg-[var(--bg)] text-[11px] text-[var(--sor-champagne)]">
               4
             </span>
-            <div className="min-w-0 flex-1 rounded-2xl border border-[var(--border-soft)] bg-[rgba(6,7,9,0.5)] p-3.5">
+            <div className="min-w-0 flex-1 rounded-2xl border border-[var(--border-soft)] bg-[rgba(17,23,34,0.6)] p-3.5">
               <p className="m-0 text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--text-soft-2)]">
                 Operação acompanha o andamento
               </p>

@@ -114,24 +114,8 @@ function getRecommendedDemo(
           ctaLabel: "Testar demo Studio Cut →",
         };
   }
-  const loweredType = businessType.toLowerCase();
   if (
-    loweredType.includes("restaurante") ||
-    loweredType.includes("lanchonete") ||
-    loweredType.includes("alimenta") ||
-    loweredType.includes("delivery") ||
-    loweredType.includes("food")
-  ) {
-    return {
-      name: "MenuZap — Burger House (Cardápio Digital + QR Code)",
-      description:
-        "Teste um cardápio mobile-first com carrinho persistido, entrega/retirada/mesa, taxa automática e gerador de QR Code.",
-      href: "https://menuzap-cardapio-digital.vercel.app",
-      ctaLabel: "Testar cardápio MenuZap →",
-    };
-  }
-  if (
-    loweredType.includes("prestador") ||
+    businessType.toLowerCase().includes("prestador") ||
     recommendation.maturity === "evolucao"
   ) {
     return {

@@ -24,7 +24,7 @@ export function NovatechComposition() {
                 className="absolute -top-2 left-[15px] h-2 w-px bg-[rgba(201,168,106,0.25)]"
               />
             ) : null}
-            <div className="flex items-center gap-3 rounded-xl border border-[var(--border-soft)] bg-[rgba(6,7,9,0.5)] px-3.5 py-2.5">
+            <div className="flex items-center gap-3 rounded-xl border border-[var(--border-soft)] bg-[rgba(30,39,55,0.92)] px-3.5 py-2.5">
               <span
                 aria-hidden="true"
                 className="grid h-2 w-2 shrink-0 place-items-center rounded-full bg-[var(--sor-champagne)]"
@@ -129,42 +129,6 @@ const showcases: Showcase[] = [
       kind: "external",
       label: "Testar demonstração ao vivo",
       href: "https://landing-barber-prime.vercel.app",
-    },
-  },
-  {
-    id: "menuzap",
-    category: "Cardápio digital com QR Code e pedido estruturado",
-    name: "MenuZap — Burger House",
-    description:
-      "Cardápio mobile-first para hamburguerias, lanchonetes e restaurantes receberem pedidos sem comissão de app: busca instantânea, filtros por categoria, entrega/retirada/mesa com taxa automática, Pix copiável, carrinho salvo e gerador de QR Code em PNG.",
-    modules: [
-      "Cardápio mobile-first",
-      "Carrinho persistido",
-      "Entrega, retirada ou mesa",
-      "Pix e troco no pedido",
-      "Gerador de QR Code PNG",
-    ],
-    visual: (
-      <BrowserFrame label="MenuZap — menuzap-cardapio-digital.vercel.app">
-        <Image
-          src="/screenshots/menuzap-cardapio.png"
-          alt="Cardápio digital MenuZap da Burger House com filtros rápidos, carrinho e QR Code"
-          width={1440}
-          height={900}
-          sizes="(min-width: 1024px) 560px, 100vw"
-          className="h-auto w-full"
-        />
-      </BrowserFrame>
-    ),
-    primaryCta: {
-      kind: "external",
-      label: "Testar demonstração ao vivo",
-      href: "https://menuzap-cardapio-digital.vercel.app",
-    },
-    secondaryCta: {
-      kind: "external",
-      label: "Gerador de QR Code",
-      href: "https://menuzap-cardapio-digital.vercel.app/qrcode.html",
     },
   },
   {
@@ -274,7 +238,7 @@ export function ImplementationShowcase() {
               Prova antes de promessa
             </p>
             <h2 className="reveal mt-4 max-w-2xl text-3xl font-extrabold tracking-[-0.035em] text-[var(--text)] sm:text-4xl">
-              Seis negócios fictícios, seis sistemas reais prontos para testar.
+              Cinco negócios fictícios, cinco sistemas reais prontos para testar.
             </h2>
             <p className="reveal mt-5 max-w-2xl text-base leading-relaxed text-[var(--sor-text-muted)]">
               Em vez de slides ou promessas abstratas, você pode clicar e testar

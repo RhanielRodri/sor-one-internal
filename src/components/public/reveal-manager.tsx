@@ -3,8 +3,8 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
-const STAGGER_STEP_MS = 80;
-const STAGGER_MAX_MS = 480;
+const STAGGER_STEP_MS = 45;
+const STAGGER_MAX_MS = 220;
 
 export function RevealManager() {
   const pathname = usePathname();
@@ -36,21 +36,28 @@ export function RevealManager() {
       });
     });
 
-    elements.forEach((el) => el.classList.add("armed"));
-
+    const viewportH = window.innerHeight || 900;
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting || entry.boundingClientRect.top < viewportH) {
             entry.target.classList.add("visible");
             observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.06, rootMargin: "0px 0px -40px 0px" },
+      { threshold: 0.02, rootMargin: "0px 0px 80px 0px" },
     );
 
-    elements.forEach((el) => observer.observe(el));
+    elements.forEach((el) => {
+      el.classList.add("armed");
+      if (el.getBoundingClientRect().top < viewportH) {
+        el.classList.add("visible");
+      } else {
+        observer.observe(el);
+      }
+    });
+
     return () => observer.disconnect();
   }, [pathname]);
 

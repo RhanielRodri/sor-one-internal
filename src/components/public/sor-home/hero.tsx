@@ -3,7 +3,7 @@ import { Container } from "@/components/public/container";
 import { OperationalFlow } from "./operational-flow";
 
 const trustSignals = [
-  "6 demonstrações públicas funcionando agora",
+  "5 demonstrações públicas funcionando agora",
   "Diagnóstico antes de qualquer proposta",
   "Escopo e prazo fechados antes de começar",
   "Sem ferramenta complicada que ninguém usa",
@@ -65,7 +65,7 @@ export function Hero() {
                 href="#implantacoes"
                 className="inline-flex min-h-12 items-center justify-center rounded-xl border border-[var(--border-soft)] px-7 py-3.5 text-sm font-semibold text-[var(--text)] transition hover:border-[rgba(201,168,106,0.4)]"
               >
-                Testar 6 demos ao vivo →
+                Testar 5 demos ao vivo →
               </a>
             </div>
           </div>

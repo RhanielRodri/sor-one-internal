@@ -1,29 +1,29 @@
 @import "tailwindcss";
 
 :root {
-  --sor-bg: #0A0E12;
-  --sor-bg-soft: #0F1318;
-  --sor-panel: #0F1318;
-  --sor-card: #141920;
-  --sor-card-elevated: #1a2130;
+  --sor-bg: #18202D;
+  --sor-bg-soft: #1F2939;
+  --sor-panel: #1F2939;
+  --sor-card: #253144;
+  --sor-card-elevated: #2D3B51;
 
-  --sor-text: #F2F0EB;
-  --sor-text-muted: #c4c0b8;
-  --sor-text-soft: #8A8D94;
+  --sor-text: #F7F5F0;
+  --sor-text-muted: #DCE0E8;
+  --sor-text-soft: #A7B1C2;
 
-  --sor-petrol: #0ea5a4;
-  --sor-petrol-deep: #0f3d56;
+  --sor-petrol: #14b8a6;
+  --sor-petrol-deep: #154e6b;
   --sor-blue: var(--sor-champagne);
   --sor-blue-hover: var(--sor-champagne-hover);
-  --sor-blue-glow: rgba(201, 168, 106, 0.12);
-  --sor-champagne: #C9A86A;
-  --sor-champagne-light: #e8d9b8;
-  --sor-champagne-hover: #D4B87A;
+  --sor-blue-glow: rgba(217, 186, 123, 0.18);
+  --sor-champagne: #D9BA7B;
+  --sor-champagne-light: #f2e6cb;
+  --sor-champagne-hover: #E5C98E;
   --sor-status: #22c55e;
 
-  --sor-border-champagne: rgba(201, 168, 106, 0.2);
-  --sor-border-petrol: rgba(14, 165, 164, 0.14);
-  --sor-border-main: #1C2530;
+  --sor-border-champagne: rgba(217, 186, 123, 0.32);
+  --sor-border-petrol: rgba(20, 184, 166, 0.24);
+  --sor-border-main: #384760;
 
   --background: var(--sor-bg);
   --foreground: var(--sor-text);
@@ -31,24 +31,24 @@
   --soft: var(--sor-text-soft);
   --accent: var(--sor-champagne);
   --accent-hover: var(--sor-champagne-hover);
-  --accent-light: rgba(201, 168, 106, 0.1);
+  --accent-light: rgba(217, 186, 123, 0.16);
   --alternate: var(--sor-bg-soft);
   --card: var(--sor-card);
   --border: var(--sor-border-main);
   --secondary: var(--sor-panel);
 
-  --champagne: #C9A86A;
-  --champagne-dim: rgba(201, 168, 106, 0.08);
-  --champagne-border: rgba(201, 168, 106, 0.18);
-  --petrol: #0ea5a4;
-  --bg: #060709;
-  --bg-soft: #0a0c10;
-  --card-deep: #0d1015;
-  --card-elevated: #111620;
-  --border-soft: #181e27;
-  --text: #F0EDEA;
-  --text-muted-2: #9A9DA6;
-  --text-soft-2: #4A4D56;
+  --champagne: #D9BA7B;
+  --champagne-dim: rgba(217, 186, 123, 0.13);
+  --champagne-border: rgba(217, 186, 123, 0.3);
+  --petrol: #14b8a6;
+  --bg: #18202D;
+  --bg-soft: #1F2939;
+  --card-deep: #232E40;
+  --card-elevated: #2B384E;
+  --border-soft: #36455E;
+  --text: #F7F5F0;
+  --text-muted-2: #C3CBD8;
+  --text-soft-2: #9AA5B7;
   --green: #22c55e;
 }
 
@@ -175,22 +175,22 @@ select {
 }
 
 .glass-panel {
-  border: 1px solid rgba(201, 168, 106, 0.16);
-  background: linear-gradient(145deg, rgba(20, 25, 32, 0.92), rgba(10, 14, 18, 0.9));
+  border: 1px solid rgba(212, 180, 117, 0.22);
+  background: linear-gradient(145deg, rgba(35, 45, 62, 0.94), rgba(22, 29, 41, 0.94));
   box-shadow:
-    0 30px 90px rgba(0, 0, 0, 0.48),
-    0 0 55px rgba(201, 168, 106, 0.04),
-    0 0 0 1px rgba(201, 168, 106, 0.03) inset;
+    0 28px 80px rgba(6, 10, 18, 0.36),
+    0 0 55px rgba(212, 180, 117, 0.05),
+    0 1px 0 rgba(255, 255, 255, 0.06) inset;
   backdrop-filter: blur(18px);
 }
 
 .home-service-card {
   background:
-    radial-gradient(circle at 18% 0%, rgba(201, 168, 106, 0.04), transparent 36%),
-    linear-gradient(155deg, rgba(20, 25, 32, 0.98), rgba(10, 14, 18, 0.98));
+    radial-gradient(circle at 18% 0%, rgba(212, 180, 117, 0.07), transparent 38%),
+    linear-gradient(155deg, rgba(35, 45, 62, 0.96), rgba(24, 32, 46, 0.98));
   box-shadow:
-    0 22px 55px rgba(0, 0, 0, 0.32),
-    0 1px 0 rgba(201, 168, 106, 0.05) inset;
+    0 20px 50px rgba(6, 10, 18, 0.28),
+    0 1px 0 rgba(255, 255, 255, 0.06) inset;
 }
 
 .home-service-card::before {
