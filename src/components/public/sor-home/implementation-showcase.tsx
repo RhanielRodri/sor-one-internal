@@ -132,6 +132,42 @@ const showcases: Showcase[] = [
     },
   },
   {
+    id: "menuzap",
+    category: "Cardápio digital com QR Code e pedido estruturado",
+    name: "MenuZap — Burger House",
+    description:
+      "Cardápio mobile-first para hamburguerias, lanchonetes e restaurantes receberem pedidos sem comissão de app: busca instantânea, filtros por categoria, entrega/retirada/mesa com taxa automática, Pix copiável, carrinho salvo e gerador de QR Code em PNG.",
+    modules: [
+      "Cardápio mobile-first",
+      "Carrinho persistido",
+      "Entrega, retirada ou mesa",
+      "Pix e troco no pedido",
+      "Gerador de QR Code PNG",
+    ],
+    visual: (
+      <BrowserFrame label="MenuZap — menuzap-cardapio-digital.vercel.app">
+        <Image
+          src="/screenshots/menuzap-cardapio.png"
+          alt="Cardápio digital MenuZap da Burger House com filtros rápidos, carrinho e QR Code"
+          width={1440}
+          height={900}
+          sizes="(min-width: 1024px) 560px, 100vw"
+          className="h-auto w-full"
+        />
+      </BrowserFrame>
+    ),
+    primaryCta: {
+      kind: "external",
+      label: "Testar demonstração ao vivo",
+      href: "https://menuzap-cardapio-digital.vercel.app",
+    },
+    secondaryCta: {
+      kind: "external",
+      label: "Gerador de QR Code",
+      href: "https://menuzap-cardapio-digital.vercel.app/qrcode.html",
+    },
+  },
+  {
     id: "novatech",
     category: "Atendimento inteligente com IA e triagem técnica",
     name: "NovaTech Assistência",
@@ -238,7 +274,7 @@ export function ImplementationShowcase() {
               Prova antes de promessa
             </p>
             <h2 className="reveal mt-4 max-w-2xl text-3xl font-extrabold tracking-[-0.035em] text-[var(--text)] sm:text-4xl">
-              Cinco negócios fictícios, cinco sistemas reais prontos para testar.
+              Seis negócios fictícios, seis sistemas reais prontos para testar.
             </h2>
             <p className="reveal mt-5 max-w-2xl text-base leading-relaxed text-[var(--sor-text-muted)]">
               Em vez de slides ou promessas abstratas, você pode clicar e testar
