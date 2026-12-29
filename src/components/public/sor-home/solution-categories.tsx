@@ -1,40 +1,26 @@
 import { Container } from "@/components/public/container";
 
-const categories = [
+const pillars = [
   {
     number: "01",
-    title: "Presença e conversão",
-    problem:
-      "Coloca o negócio no ar com uma presença que apresenta bem e transforma visita em contato qualificado.",
-    modules: "Landing page · site institucional · SEO local · captação de contatos",
+    title: "Sites e catálogos que convertem",
+    summary:
+      "Páginas rápidas para negócios locais e catálogos B2B que organizam pedidos e cotações sem conversa solta.",
+    highlights: "Landing enxuta · Catálogo por SKU · Painel comercial",
   },
   {
     number: "02",
-    title: "Agendamento e relacionamento",
-    problem:
-      "Tira a agenda do papel: o cliente marca sozinho e o negócio acompanha horários, profissionais e retornos.",
-    modules: "Agenda online · serviços e profissionais · lembretes · painel administrativo",
+    title: "Agendamento sem WhatsApp manual",
+    summary:
+      "O cliente escolhe serviço, profissional e horário sozinho — enquanto a equipe acompanha tudo em um painel próprio.",
+    highlights: "Agenda online · Gestão de horários · Autoatendimento",
   },
   {
     number: "03",
-    title: "Catálogos, pedidos e orçamentos",
-    problem:
-      "Estrutura a entrada de pedidos e orçamentos, sem depender de conversa solta para fechar e acompanhar.",
-    modules: "Catálogo · cardápio · pedidos · orçamentos · acompanhamento de oportunidades",
-  },
-  {
-    number: "04",
-    title: "Operação e gestão",
-    problem:
-      "Centraliza ordens, clientes e tarefas para a equipe saber o que fazer e o gestor enxergar o todo.",
-    modules: "Ordens de serviço · estoque · processos · painéis · relatórios",
-  },
-  {
-    number: "05",
-    title: "Atendimento e automação",
-    problem:
-      "Organiza a entrada dos clientes, captura contexto, encaminha solicitações e reduz tarefas repetitivas.",
-    modules: "WhatsApp · IA · triagem · CRM · acompanhamento",
+    title: "Atendimento com IA e triagem",
+    summary:
+      "Chat inteligente que entende o problema, coleta contexto sem inventar preço e encaminha o caso pronto para sua equipe.",
+    highlights: "Triagem guiada · Regras de negócio · Controle humano",
   },
 ];
 
@@ -42,54 +28,47 @@ export function SolutionCategories() {
   return (
     <section
       id="solucoes"
-      className="scroll-mt-24 border-b border-[var(--border-soft)] bg-[var(--bg)] py-20 sm:py-24"
+      className="scroll-mt-24 border-b border-[var(--border-soft)] bg-[var(--bg-soft)] py-16 sm:py-20"
     >
       <Container className="max-w-[80rem]">
-        <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <p className="reveal m-0 text-xs font-bold uppercase tracking-[0.2em] text-[var(--sor-champagne)]">
-              Soluções
-            </p>
-            <h2 className="reveal mt-4 text-3xl font-extrabold tracking-[-0.035em] text-[var(--text)] sm:text-4xl">
-              O que a SOR ONE implanta, organizado por jornada.
-            </h2>
-            <p className="reveal mt-5 max-w-md text-base leading-relaxed text-[var(--sor-text-muted)]">
-              Não é um catálogo de produtos. São jornadas da sua operação —
-              entrada de clientes, atendimento, agendamento, vendas, pedidos,
-              acompanhamento e gestão — resolvidas com os módulos certos. A
-              combinação sai do diagnóstico.
-            </p>
-          </div>
+        <div className="max-w-2xl">
+          <p className="reveal m-0 text-xs font-bold uppercase tracking-[0.2em] text-[var(--sor-champagne)]">
+            O que implantamos
+          </p>
+          <h2 className="reveal mt-3 text-3xl font-extrabold tracking-[-0.035em] text-[var(--text)] sm:text-4xl">
+            Três frentes diretas para tirar a operação do improviso.
+          </h2>
+          <p className="reveal mt-4 text-base leading-relaxed text-[var(--sor-text-muted)]">
+            Nada de pacote inchado: começamos pelo gargalo que mais trava seu
+            atendimento hoje e evoluímos só quando o negócio pedir.
+          </p>
+        </div>
 
-          <div data-reveal-group>
-            {categories.map((category) => (
-              <article
-                key={category.number}
-                className="reveal group grid grid-cols-[auto_1fr] gap-5 border-t border-[var(--border-soft)] py-7 transition-colors first:border-t-0 first:pt-0 last:pb-0 sm:gap-8"
-              >
-                <span
-                  aria-hidden="true"
-                  className="mt-0.5 font-mono text-sm font-bold text-[var(--text-soft-2)] transition-colors group-hover:text-[var(--sor-champagne)] sm:text-base"
-                >
-                  {category.number}
+        <div
+          data-reveal-group
+          className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-3"
+        >
+          {pillars.map((pillar) => (
+            <article
+              key={pillar.number}
+              className="reveal flex flex-col justify-between rounded-2xl border border-[var(--border-soft)] bg-[var(--card-deep)] p-7 transition-colors hover:border-[var(--champagne-border)]"
+            >
+              <div>
+                <span className="font-mono text-xs font-bold tracking-[0.14em] text-[var(--sor-champagne)]">
+                  {pillar.number}
                 </span>
-                <div className="min-w-0">
-                  <h3 className="text-lg font-extrabold tracking-[-0.02em] text-[var(--text)] sm:text-xl">
-                    {category.title}
-                  </h3>
-                  <p className="mt-2 max-w-xl text-sm leading-relaxed text-[var(--text-muted-2)]">
-                    {category.problem}
-                  </p>
-                  <p className="mt-3 text-[13px] text-[var(--sor-text-soft)]">
-                    <span className="font-semibold text-[var(--sor-champagne)]">
-                      Possíveis módulos:
-                    </span>{" "}
-                    {category.modules}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
+                <h3 className="mt-3 text-xl font-extrabold tracking-[-0.02em] text-[var(--text)]">
+                  {pillar.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted-2)]">
+                  {pillar.summary}
+                </p>
+              </div>
+              <p className="m-0 mt-6 border-t border-[var(--border-soft)] pt-4 text-xs font-medium text-[var(--sor-text-soft)]">
+                {pillar.highlights}
+              </p>
+            </article>
+          ))}
         </div>
       </Container>
     </section>

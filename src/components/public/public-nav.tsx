@@ -4,10 +4,10 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 const NAV_LINKS = [
-  { label: "Soluções", href: "/#solucoes" },
-  { label: "Implantações", href: "/#implantacoes" },
+  { label: "O que fazemos", href: "/#solucoes" },
+  { label: "Demos ao vivo", href: "/#implantacoes" },
   { label: "Como funciona", href: "/#metodologia" },
-  { label: "Sobre", href: "/#sobre" },
+  { label: "Dúvidas", href: "/#duvidas" },
 ];
 
 const ctaStyle = {
@@ -88,7 +88,7 @@ export function PublicNav() {
             id="mobile-nav"
             aria-label="Navegação mobile"
             hidden={!open}
-            className="absolute right-0 top-14 z-50 grid min-w-60 gap-1 rounded-2xl border border-[var(--border-soft)] bg-[rgba(6,7,9,0.97)] p-2 shadow-[0_24px_70px_rgba(0,0,0,0.5)] backdrop-blur-xl"
+            className="absolute right-0 top-14 z-50 grid min-w-60 gap-1 rounded-2xl border border-[var(--border-soft)] bg-[rgba(24,32,45,0.98)] p-2 shadow-[0_24px_70px_rgba(0,0,0,0.45)] backdrop-blur-xl"
           >
             {NAV_LINKS.map((item) => (
               <Link

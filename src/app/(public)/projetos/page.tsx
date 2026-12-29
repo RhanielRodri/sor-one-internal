@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { BrowserFrame } from "@/components/public/browser-frame";
 import { Container } from "@/components/public/container";
-import { NovatechComposition } from "@/components/public/sor-home/implementation-showcase";
+import { NovatechComposition } from "@/components/public/sor-home/novatech-composition";
 import { siteUrl } from "@/lib/constants";
 
 export const metadata: Metadata = {

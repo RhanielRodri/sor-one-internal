@@ -4,12 +4,11 @@ import { SorLogo } from "@/components/ui/SorLogo";
 import { SOR_WHATSAPP_URL } from "@/lib/whatsapp";
 
 const navLinks = [
-  { label: "Implantações ao vivo", href: "/#implantacoes" },
-  { label: "Soluções", href: "/#solucoes" },
+  { label: "O que fazemos", href: "/#solucoes" },
+  { label: "Demos ao vivo", href: "/#implantacoes" },
   { label: "Como funciona", href: "/#metodologia" },
   { label: "Dúvidas frequentes", href: "/#duvidas" },
-  { label: "Sobre", href: "/#sobre" },
-  { label: "Todas as demonstrações", href: "/projetos" },
+  { label: "Todos os 5 cases", href: "/projetos" },
   { label: "Diagnóstico", href: "/diagnostico" },
 ];
 

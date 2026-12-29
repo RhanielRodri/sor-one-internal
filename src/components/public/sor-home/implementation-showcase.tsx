@@ -1,63 +1,22 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { BrowserFrame } from "@/components/public/browser-frame";
 import { Container } from "@/components/public/container";
+import { NovatechComposition } from "./novatech-composition";
 
-const novatechJourney = [
-  { stage: "Entrada", detail: "Cliente descreve o defeito do aparelho no chat web" },
-  { stage: "Triagem com IA", detail: "Perguntas rápidas coletam modelo, sintoma e urgência" },
-  { stage: "Registro", detail: "Solicitação gravada com protocolo e regras determinísticas" },
-  { stage: "Controle humano", detail: "Orçamento final e casos ambíguos passam para a equipe" },
-  { stage: "Acompanhamento", detail: "Status organizado do recebimento até a entrega" },
-];
-
-export function NovatechComposition() {
-  return (
-    <BrowserFrame label="NovaTech Assistência — atendimento inteligente e triagem">
-      <div className="grid grid-cols-1 gap-2 p-4 sm:p-5">
-        {novatechJourney.map((step, index) => (
-          <div key={step.stage} className="relative">
-            {index > 0 ? (
-              <span
-                aria-hidden="true"
-                className="absolute -top-2 left-[15px] h-2 w-px bg-[rgba(201,168,106,0.25)]"
-              />
-            ) : null}
-            <div className="flex items-center gap-3 rounded-xl border border-[var(--border-soft)] bg-[rgba(30,39,55,0.92)] px-3.5 py-2.5">
-              <span
-                aria-hidden="true"
-                className="grid h-2 w-2 shrink-0 place-items-center rounded-full bg-[var(--sor-champagne)]"
-                style={{ marginLeft: 11, marginRight: 3 }}
-              />
-              <div className="min-w-0">
-                <p className="m-0 text-[12px] font-bold text-[var(--text)]">{step.stage}</p>
-                <p className="m-0 truncate text-[11px] text-[var(--sor-text-soft)]">
-                  {step.detail}
-                </p>
-              </div>
-              {index === 3 ? (
-                <span className="ml-auto shrink-0 rounded-full border border-[rgba(14,165,164,0.3)] bg-[rgba(14,165,164,0.08)] px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.08em] text-[var(--sor-petrol)]">
-                  Handoff humano
-                </span>
-              ) : null}
-            </div>
-          </div>
-        ))}
-        <p className="m-0 mt-1 text-center text-[10px] text-[var(--text-soft-2)]">
-          Fluxo real em operação na demonstração pública
-        </p>
-      </div>
-    </BrowserFrame>
-  );
-}
+export { NovatechComposition };
 
 type Showcase = {
   id: string;
+  tabLabel: string;
+  tabHint: string;
   category: string;
   name: string;
   description: string;
-  modules: string[];
+  highlights: string[];
   visual: ReactNode;
   primaryCta: { kind: "external" | "internal"; label: string; href: string };
   secondaryCta?: { kind: "external" | "internal"; label: string; href: string };
@@ -66,16 +25,16 @@ type Showcase = {
 const showcases: Showcase[] = [
   {
     id: "novera",
-    category: "Catálogo técnico B2B, cotação e painel comercial",
+    tabLabel: "Novera B2B",
+    tabHint: "Catálogo + Admin",
+    category: "Catálogo técnico B2B e cotação comercial",
     name: "Novera Suprimentos Industriais",
     description:
-      "Catálogo corporativo full stack com 24 itens industriais, busca por SKU/categoria/marca, lista de cotação persistida com CNPJ e urgência, prévia de WhatsApp em modo simulação e painel /admin com CRUD de produtos e controle de cotações.",
-    modules: [
-      "Catálogo B2B por SKU",
-      "Filtros combinados",
-      "Cotação sem preço exposto",
-      "Painel /admin completo",
-      "API REST + PostgreSQL",
+      "Catálogo corporativo com 24 itens industriais, busca por SKU/categoria/marca, lista de cotação persistida e painel /admin com CRUD completo.",
+    highlights: [
+      "Busca instantânea por SKU, marca e categoria",
+      "Cotação estruturada sem expor preço público",
+      "Painel /admin com gestão de produtos e pedidos",
     ],
     visual: (
       <BrowserFrame label="Novera Suprimentos — catalogpro-b2b.vercel.app">
@@ -84,7 +43,7 @@ const showcases: Showcase[] = [
           alt="Catálogo técnico B2B da Novera Suprimentos Industriais com filtros rápidos e fotos de produto"
           width={1440}
           height={900}
-          sizes="(min-width: 1024px) 560px, 100vw"
+          sizes="(min-width: 1024px) 620px, 100vw"
           className="h-auto w-full"
         />
       </BrowserFrame>
@@ -96,22 +55,22 @@ const showcases: Showcase[] = [
     },
     secondaryCta: {
       kind: "external",
-      label: "Ver painel /admin",
+      label: "Abrir painel /admin",
       href: "https://catalogpro-b2b.vercel.app/admin",
     },
   },
   {
     id: "barber-prime",
-    category: "Site enxuto de alta conversão e pré-agendamento",
+    tabLabel: "Barber Prime",
+    tabHint: "Site + Pré-agenda",
+    category: "Site enxuto de alta conversão",
     name: "Barber Prime",
     description:
-      "Presença digital rápida para negócio local: cardápio com 8 serviços filtráveis e cálculo automático de valor/duração, planos do Clube Mensal, equipe de barbeiros, galeria com Lightbox, FAQ e pré-agendamento interativo em 4 passos.",
-    modules: [
-      "Landing mobile-first",
-      "Cardápio interativo",
-      "Clube mensal",
-      "Pré-agendamento 4 passos",
-      "Galeria com Lightbox",
+      "Presença digital rápida para negócio local com 8 serviços filtráveis, planos do Clube Mensal, galeria com Lightbox e pré-agendamento em 4 passos.",
+    highlights: [
+      "Cardápio interativo com cálculo automático de valor e tempo",
+      "Planos recorrentes, equipe, galeria e FAQ local",
+      "Pré-agendamento mobile-first com resumo pronto",
     ],
     visual: (
       <BrowserFrame label="Barber Prime — landing-barber-prime.vercel.app">
@@ -120,7 +79,7 @@ const showcases: Showcase[] = [
           alt="Landing page da Barber Prime com visual escuro, serviços e pré-agendamento online"
           width={1440}
           height={900}
-          sizes="(min-width: 1024px) 560px, 100vw"
+          sizes="(min-width: 1024px) 620px, 100vw"
           className="h-auto w-full"
         />
       </BrowserFrame>
@@ -133,16 +92,16 @@ const showcases: Showcase[] = [
   },
   {
     id: "novatech",
-    category: "Atendimento inteligente com IA e triagem técnica",
+    tabLabel: "NovaTech IA",
+    tabHint: "Triagem com IA",
+    category: "Atendimento inteligente e triagem técnica",
     name: "NovaTech Assistência",
     description:
-      "O cliente descreve o defeito no chat web, a IA faz a triagem estruturada sem inventar preço, o servidor aplica regras determinísticas e registra a solicitação — com transferência clara para atendimento humano quando necessário.",
-    modules: [
-      "Chat web com IA",
-      "Triagem guiada",
-      "Regras determinísticas",
-      "Registro de solicitação",
-      "Controle humano",
+      "Chat web com IA que entende o problema em português natural, coleta modelo e sintomas sem inventar preço e transfere para atendimento humano.",
+    highlights: [
+      "Triagem guiada sem perguntas repetidas",
+      "Regras determinísticas de estimativa e segurança",
+      "Resumo estruturado e controle humano no painel",
     ],
     visual: <NovatechComposition />,
     primaryCta: {
@@ -153,16 +112,16 @@ const showcases: Showcase[] = [
   },
   {
     id: "studio-cut",
-    category: "Landing e sistema de agendamento para barbearia",
+    tabLabel: "Studio Cut",
+    tabHint: "Agendamento",
+    category: "Landing e sistema de agendamento",
     name: "Studio Cut",
     description:
-      "Sistema completo de agendamento online white-label: o cliente escolhe serviço, barbeiro e horário disponível sem esperar resposta, enquanto o gestor acompanha agenda e clientes em um painel próprio.",
-    modules: [
-      "Landing própria",
-      "Serviços e profissionais",
-      "Agenda online",
-      "Autoatendimento do cliente",
-      "Painel administrativo",
+      "Sistema white-label de agendamento online onde o cliente escolhe serviço, barbeiro e horário sozinho — com painel próprio para o gestor.",
+    highlights: [
+      "Agenda real por profissional e duração do serviço",
+      "Autoatendimento online sem esperar WhatsApp",
+      "Painel administrativo para horários e clientes",
     ],
     visual: (
       <BrowserFrame label="Studio Cut — sistema de agendamento">
@@ -171,7 +130,7 @@ const showcases: Showcase[] = [
           alt="Landing page da Studio Cut, barbearia demonstrativa, com destaque para agendamento online"
           width={1440}
           height={900}
-          sizes="(min-width: 1024px) 560px, 100vw"
+          sizes="(min-width: 1024px) 620px, 100vw"
           className="h-auto w-full"
         />
       </BrowserFrame>
@@ -183,22 +142,22 @@ const showcases: Showcase[] = [
     },
     secondaryCta: {
       kind: "internal",
-      label: "Solução de agendamento",
+      label: "Ver solução de agendamento",
       href: "/solucoes/agendamento#demos",
     },
   },
   {
     id: "lumiere",
-    category: "Landing e sistema de agendamento para estética",
+    tabLabel: "Lumière",
+    tabHint: "Estética + Agenda",
+    category: "Agendamento white-label para estética",
     name: "Lumière Estética",
     description:
-      "Mesma base sólida de agendamento adaptada à identidade de uma clínica de estética: vitrine de tratamentos, seleção de especialista e horários disponíveis com gestão centralizada.",
-    modules: [
-      "Identidade white-label",
-      "Vitrine de tratamentos",
-      "Agenda online",
-      "Profissionais",
-      "Painel administrativo",
+      "Mesma base sólida de agendamento adaptada à identidade de uma clínica de estética, com vitrine de tratamentos e seleção de especialista.",
+    highlights: [
+      "Visual personalizado para a identidade da clínica",
+      "Escolha de tratamento, especialista e horário online",
+      "Gestão centralizada de agenda e atendimentos",
     ],
     visual: (
       <BrowserFrame label="Lumière Estética — clínica e agendamento">
@@ -207,7 +166,7 @@ const showcases: Showcase[] = [
           alt="Landing page da Lumière Estética, clínica demonstrativa, com agendamento de tratamentos"
           width={1440}
           height={900}
-          sizes="(min-width: 1024px) 560px, 100vw"
+          sizes="(min-width: 1024px) 620px, 100vw"
           className="h-auto w-full"
         />
       </BrowserFrame>
@@ -217,121 +176,155 @@ const showcases: Showcase[] = [
       label: "Testar demonstração ao vivo",
       href: "https://lumiere-public.sor-os-demos.workers.dev",
     },
-    secondaryCta: {
-      kind: "internal",
-      label: "Ver todos os cases",
-      href: "/projetos",
-    },
   },
 ];
 
 export function ImplementationShowcase() {
+  const [activeId, setActiveId] = useState(showcases[0].id);
+  const active = showcases.find((item) => item.id === activeId) ?? showcases[0];
+
   return (
     <section
       id="implantacoes"
-      className="scroll-mt-24 border-b border-[var(--border-soft)] bg-[var(--bg)] py-20 sm:py-24"
+      className="scroll-mt-24 border-b border-[var(--border-soft)] bg-[var(--bg)] py-16 sm:py-20"
     >
       <Container className="max-w-[80rem]">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
+          <div className="max-w-2xl">
             <p className="reveal m-0 text-xs font-bold uppercase tracking-[0.2em] text-[var(--sor-champagne)]">
-              Prova antes de promessa
+              Demos ao vivo
             </p>
-            <h2 className="reveal mt-4 max-w-2xl text-3xl font-extrabold tracking-[-0.035em] text-[var(--text)] sm:text-4xl">
-              Cinco negócios fictícios, cinco sistemas reais prontos para testar.
+            <h2 className="reveal mt-3 text-3xl font-extrabold tracking-[-0.035em] text-[var(--text)] sm:text-4xl">
+              Teste na prática antes de fechar.
             </h2>
-            <p className="reveal mt-5 max-w-2xl text-base leading-relaxed text-[var(--sor-text-muted)]">
-              Em vez de slides ou promessas abstratas, você pode clicar e testar
-              agora cada formato que a SOR ONE implanta — de sites enxutos até
-              catálogos B2B, agendamento e atendimento com IA.
+            <p className="reveal mt-4 text-base leading-relaxed text-[var(--sor-text-muted)]">
+              Escolha um sistema abaixo para explorar — todos são ambientes
+              reais em funcionamento.
             </p>
           </div>
           <Link
             href="/projetos"
-            className="reveal inline-flex min-h-11 items-center justify-center rounded-xl border border-[var(--champagne-border)] bg-[var(--champagne-dim)] px-5 py-2.5 text-sm font-bold text-[var(--sor-champagne)] transition hover:bg-[rgba(201,168,106,0.14)]"
+            className="reveal inline-flex min-h-11 items-center justify-center rounded-xl border border-[var(--champagne-border)] bg-[var(--champagne-dim)] px-5 py-2.5 text-sm font-bold text-[var(--sor-champagne)] transition hover:bg-[rgba(217,186,123,0.18)]"
           >
-            Ver detalhamento completo →
+            Ver detalhamento dos 5 cases →
           </Link>
         </div>
 
-        <div className="mt-14 grid gap-16 lg:gap-20">
-          {showcases.map((item, index) => (
-            <article
-              key={item.id}
-              data-reveal-group
-              className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-14"
-            >
-              <div
-                className={`reveal reveal-scale ${index % 2 === 1 ? "lg:order-2" : ""}`}
+        <div
+          role="tablist"
+          aria-label="Demonstrações públicas da SOR ONE"
+          className="mt-9 flex flex-wrap gap-2"
+        >
+          {showcases.map((item) => {
+            const selected = item.id === active.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                id={`tab-${item.id}`}
+                aria-selected={selected}
+                aria-controls={`panel-${item.id}`}
+                onClick={() => setActiveId(item.id)}
+                className={`flex cursor-pointer items-center gap-2 rounded-xl border px-4 py-2.5 text-left transition ${
+                  selected
+                    ? "border-[var(--sor-champagne)] bg-[var(--champagne)] text-[#060709] shadow-[0_8px_24px_rgba(217,186,123,0.22)]"
+                    : "border-[var(--border-soft)] bg-[var(--card-deep)] text-[var(--sor-text-muted)] hover:border-[var(--champagne-border)] hover:text-[var(--text)]"
+                }`}
               >
-                {item.visual}
-              </div>
-              <div className={index % 2 === 1 ? "lg:order-1" : ""}>
-                <p className="reveal m-0 text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--sor-champagne)]">
-                  {item.category}
-                </p>
-                <h3 className="reveal mt-3 text-2xl font-extrabold tracking-[-0.03em] text-[var(--text)] sm:text-3xl">
-                  {item.name}
-                </h3>
-                <p className="reveal mt-4 max-w-lg text-[15px] leading-relaxed text-[var(--text-muted-2)]">
-                  {item.description}
-                </p>
-                <ul className="reveal m-0 mt-5 flex list-none flex-wrap gap-2 p-0">
-                  {item.modules.map((module) => (
-                    <li
-                      key={module}
-                      className="rounded-full border border-[var(--border-soft)] bg-[rgba(255,255,255,0.02)] px-3 py-1.5 text-xs font-medium text-[var(--sor-text-muted)]"
-                    >
-                      {module}
-                    </li>
-                  ))}
-                </ul>
-                <div className="reveal mt-7 flex flex-wrap items-center gap-3">
-                  {item.primaryCta.kind === "external" ? (
+                <span className="text-sm font-bold">{item.tabLabel}</span>
+                <span
+                  className={`hidden text-[11px] sm:inline ${
+                    selected ? "text-[#1e2636]" : "text-[var(--sor-text-soft)]"
+                  }`}
+                >
+                  · {item.tabHint}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div
+          role="tabpanel"
+          id={`panel-${active.id}`}
+          aria-labelledby={`tab-${active.id}`}
+          className="mt-6 rounded-3xl border border-[var(--border-soft)] bg-[var(--card-deep)] p-5 sm:p-8 lg:p-10"
+        >
+          <article className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
+            <div>{active.visual}</div>
+
+            <div>
+              <p className="m-0 text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--sor-champagne)]">
+                {active.category}
+              </p>
+              <h3 className="mt-3 text-2xl font-extrabold tracking-[-0.03em] text-[var(--text)] sm:text-3xl">
+                {active.name}
+              </h3>
+              <p className="mt-4 text-[15px] leading-relaxed text-[var(--text-muted-2)]">
+                {active.description}
+              </p>
+
+              <ul className="m-0 mt-5 grid list-none gap-2.5 p-0">
+                {active.highlights.map((highlight) => (
+                  <li
+                    key={highlight}
+                    className="flex items-start gap-2.5 text-sm text-[var(--sor-text-muted)]"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--sor-champagne)]"
+                    />
+                    {highlight}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                {active.primaryCta.kind === "external" ? (
+                  <a
+                    href={active.primaryCta.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center justify-center rounded-xl bg-[var(--champagne)] px-6 py-3 text-sm font-bold text-[#060709] transition hover:bg-[var(--sor-champagne-hover)]"
+                  >
+                    {active.primaryCta.label} →
+                  </a>
+                ) : (
+                  <Link
+                    href={active.primaryCta.href}
+                    className="inline-flex min-h-11 items-center justify-center rounded-xl bg-[var(--champagne)] px-6 py-3 text-sm font-bold text-[#060709] transition hover:bg-[var(--sor-champagne-hover)]"
+                  >
+                    {active.primaryCta.label} →
+                  </Link>
+                )}
+
+                {active.secondaryCta ? (
+                  active.secondaryCta.kind === "external" ? (
                     <a
-                      href={item.primaryCta.href}
+                      href={active.secondaryCta.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-11 items-center justify-center rounded-xl bg-[var(--champagne)] px-6 py-3 text-sm font-bold text-[#060709] transition hover:bg-[var(--sor-champagne-hover)]"
+                      className="inline-flex min-h-11 items-center justify-center rounded-xl border border-[var(--border-soft)] px-5 py-3 text-sm font-semibold text-[var(--text)] transition hover:border-[rgba(217,186,123,0.45)]"
                     >
-                      {item.primaryCta.label} →
+                      {active.secondaryCta.label}
                     </a>
                   ) : (
                     <Link
-                      href={item.primaryCta.href}
-                      className="inline-flex min-h-11 items-center justify-center rounded-xl bg-[var(--champagne)] px-6 py-3 text-sm font-bold text-[#060709] transition hover:bg-[var(--sor-champagne-hover)]"
+                      href={active.secondaryCta.href}
+                      className="inline-flex min-h-11 items-center justify-center rounded-xl border border-[var(--border-soft)] px-5 py-3 text-sm font-semibold text-[var(--text)] transition hover:border-[rgba(217,186,123,0.45)]"
                     >
-                      {item.primaryCta.label} →
+                      {active.secondaryCta.label}
                     </Link>
-                  )}
-
-                  {item.secondaryCta ? (
-                    item.secondaryCta.kind === "external" ? (
-                      <a
-                        href={item.secondaryCta.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-11 items-center justify-center rounded-xl border border-[var(--border-soft)] px-5 py-3 text-sm font-semibold text-[var(--text)] transition hover:border-[rgba(201,168,106,0.4)]"
-                      >
-                        {item.secondaryCta.label}
-                      </a>
-                    ) : (
-                      <Link
-                        href={item.secondaryCta.href}
-                        className="inline-flex min-h-11 items-center justify-center rounded-xl border border-[var(--border-soft)] px-5 py-3 text-sm font-semibold text-[var(--text)] transition hover:border-[rgba(201,168,106,0.4)]"
-                      >
-                        {item.secondaryCta.label}
-                      </Link>
-                    )
-                  ) : null}
-
-                  <span className="text-[11px] text-[var(--text-soft-2)]">
-                    Demonstração pública · negócio fictício
-                  </span>
-                </div>
+                  )
+                ) : null}
               </div>
-            </article>
-          ))}
+
+              <p className="m-0 mt-4 text-[11px] text-[var(--text-soft-2)]">
+                Demonstração pública · negócio fictício
+              </p>
+            </div>
+          </article>
         </div>
       </Container>
     </section>
